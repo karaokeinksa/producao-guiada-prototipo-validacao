@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Produção Guiada - Protótipo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="brand-rail">
+        <div class="brand-lockup" aria-label="Aguimar Ferreira Chocolateira">
+          <span class="brand-mark">AF</span>
+          <div>
+            <strong>Aguimar Ferreira</strong>
+            <small>Chocolateira</small>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Navegação do protótipo">
+          <button class="active" data-screen="inicio">Início</button>
+          <button data-screen="nova">Nova produção</button>
+          <button data-screen="central">Central da produção</button>
+          <button data-screen="compras">Compras</button>
+          <button data-screen="ordem">Ordem</button>
+          <button data-screen="historico">Histórico</button>
+        </nav>
+        <div class="rail-note">
+          <span>Protótipo visual</span>
+          <strong>Navegação e interface</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Produção Guiada</p>
+            <h1 id="screen-title">Início</h1>
+          </div>
+          <button class="ghost" data-screen="nova">Nova produção</button>
+        </header>
+
+        <section class="timeline" aria-label="Esteira da produção">
+          <button class="done" data-step="0">Produção</button>
+          <button data-step="1">Ingredientes</button>
+          <button data-step="2">Custos</button>
+          <button data-step="3">Compras</button>
+          <button data-step="4">Ordem</button>
+          <button data-step="5">Acompanhamento</button>
+          <button data-step="6">Resultado</button>
+        </section>
+
+        <section class="screen active" id="inicio">
+          <div class="hero">
+            <div>
+              <p class="eyebrow">Atelier organizado</p>
+              <h2>Planeje a produção em uma jornada simples.</h2>
+              <p>Uma jornada guiada para escolher produtos, conferir ingredientes, preparar compras e liberar a ordem para a equipe.</p>
+              <button class="primary" data-screen="nova">Criar nova produção</button>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <article><span>Em andamento</span><strong>2</strong><small>Produções no fluxo</small></article>
+            <article><span>Compras pendentes</span><strong>1</strong><small>Lista aguardando conferência</small></article>
+            <article><span>Ordens liberadas</span><strong>1</strong><small>Pronta para a cozinha</small></article>
+            <article><span>Alertas</span><strong>2</strong><small>Preço e unidade a revisar</small></article>
+          </div>
+        </section>
+
+        <section class="screen" id="nova">
+          <div class="split">
+            <div class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Passo 1</p>
+                  <h2>Selecione os produtos</h2>
+                </div>
+                <input id="search" placeholder="Buscar produto" />
+              </div>
+              <div class="product-grid">
+                <article class="product-card">
+                  <div class="photo chocolate"></div>
+                  <strong>Brigadeiro com Pistache</strong>
+                  <span>Unidade: pote</span>
+                  <div class="quantity-row">
+                    <input type="number" value="5" min="0" />
+                    <button class="small add-product">Adicionar</button>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="photo cream"></div>
+                  <strong>Brigadeiro</strong>
+                  <span>Unidade: pote</span>
+                  <div class="quantity-row">
+                    <input type="number" value="4" min="0" />
+                    <button class="small add-product">Adicionar</button>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="photo fruit"></div>
+                  <strong>Banoffee</strong>
+                  <span>Unidade: pote</span>
+                  <div class="quantity-row">
+                    <input type="number" value="0" min="0" />
+                    <button class="small add-product">Adicionar</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <aside class="panel order-summary">
+              <h3>Resumo da produção</h3>
+              <label>Identificação<input value="Produção especial sexta" /></label>
+              <label>Data<input type="date" value="2026-07-16" /></label>
+              <div class="included">
+                <span>Brigadeiro com Pistache <strong>5</strong></span>
+                <span>Brigadeiro <strong>4</strong></span>
+              </div>
+              <button class="primary full" data-screen="central">Continuar</button>
+              <button class="ghost full">Salvar rascunho</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" id="central">
+          <div class="central-header">
+            <div>
+              <p class="eyebrow">Produção especial sexta</p>
+              <h2>Central da produção</h2>
+            </div>
+            <span class="status-pill">Calculada</span>
+          </div>
+          <div class="central-grid">
+            <article class="panel">
+              <h3>Ingredientes necessários</h3>
+              <div class="category-list">
+                <span>Chocolates <strong>0,66 kg</strong></span>
+                <span>Laticínios <strong>1,15 kg</strong></span>
+                <span>Ingredientes secos <strong>0,45 kg</strong></span>
+                <span>Embalagens <strong>9 un.</strong></span>
+              </div>
+              <details>
+                <summary>Ver detalhe por produto</summary>
+                <p>Brigadeiro com Pistache e Brigadeiro compartilham bases de brigadeiro e brownie.</p>
+              </details>
+            </article>
+            <article class="panel">
+              <h3>Custos</h3>
+              <div class="price-main">R$ 40,47</div>
+              <p>Custo previsto para a produção. O valor por produto será definido em uma etapa posterior.</p>
+              <span class="alert">2 itens exigem revisão</span>
+            </article>
+            <article class="panel">
+              <h3>Compras</h3>
+              <div class="checklist">
+                <label><input type="checkbox" /> Leite condensado - 1,15 kg</label>
+                <label><input type="checkbox" /> Creme de leite - 0,63 caixa</label>
+                <label><input type="checkbox" /> Pasta pistache - 0,07 kg</label>
+              </div>
+              <button class="ghost" data-screen="compras">Abrir checklist</button>
+            </article>
+            <article class="panel">
+              <h3>Acompanhamento</h3>
+              <ol class="mini-timeline">
+                <li class="done">Rascunho</li>
+                <li class="done">Calculada</li>
+                <li>Compras</li>
+                <li>Liberada</li>
+                <li>Finalizada</li>
+              </ol>
+            </article>
+          </div>
+          <div class="actions">
+            <button data-screen="nova">Voltar</button>
+            <button class="primary" data-screen="compras">Preparar compras</button>
+          </div>
+        </section>
+
+        <section class="screen" id="compras">
+          <div class="panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Checklist</p>
+                <h2>Lista de compras</h2>
+              </div>
+              <button class="ghost">Imprimir</button>
+            </div>
+            <div class="shopping-list">
+              <label><input type="checkbox" /> <strong>Leite condensado</strong><span>1,15 kg · R$ 13,80</span></label>
+              <label><input type="checkbox" /> <strong>Creme de leite</strong><span>0,63 caixa · R$ 7,57</span></label>
+              <label><input type="checkbox" /> <strong>Pasta pistache</strong><span>0,07 kg · R$ 7,48</span></label>
+              <label><input type="checkbox" /> <strong>Chantily</strong><span>0,09 caixa · R$ 1,87</span></label>
+            </div>
+            <div class="actions">
+              <button data-screen="central">Voltar</button>
+              <button class="primary" data-screen="ordem">Gerar ordem</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="ordem">
+          <div class="panel production-order">
+            <p class="eyebrow">Ordem de produção</p>
+            <h2>Produção especial sexta</h2>
+            <div class="order-layout">
+              <div>
+                <h3>Produtos</h3>
+                <p>5 Brigadeiro com Pistache</p>
+                <p>4 Brigadeiro</p>
+              </div>
+              <div>
+                <h3>Sequência</h3>
+                <ol>
+                  <li>Separar ingredientes e embalagens.</li>
+                  <li>Preparar bases de brigadeiro e brownie.</li>
+                  <li>Montar potes conforme ficha.</li>
+                  <li>Conferir finalização e etiquetagem.</li>
+                </ol>
+              </div>
+            </div>
+            <label>Responsável<input value="Equipe produção" /></label>
+            <button class="primary" data-screen="historico">Liberar e acompanhar</button>
+          </div>
+        </section>
+
+        <section class="screen" id="historico">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Histórico</p>
+              <h2>Produções recentes</h2>
+            </div>
+            <input placeholder="Buscar produção" />
+          </div>
+          <div class="history-grid">
+            <article>
+              <strong>Produção especial sexta</strong>
+              <span>16/07/2026 · 9 potes · R$ 40,47</span>
+              <span class="status-pill">Finalizada</span>
+              <button class="ghost" data-screen="central">Ver detalhes</button>
+            </article>
+            <article class="empty-state">
+              <strong>Nenhuma outra produção no período</strong>
+              <span>Use os filtros para consultar datas anteriores.</span>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast">Produto adicionado ao resumo.</div>
+    <script src="./script.js"></script>
+  </body>
+</html>
